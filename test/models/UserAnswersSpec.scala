@@ -151,6 +151,19 @@ class UserAnswersSpec extends SpecBase {
       }
     }
 
+    "without" - {
+
+      "must remove the named sections and keep everything else" in {
+        val userAnswers = UserAnswers("id", Json.obj("request" -> Json.obj("service" -> "SA"), "other" -> "keep"))
+
+        userAnswers.without("request").data mustEqual Json.obj("other" -> "keep")
+      }
+
+      "must leave the data as it is when the section is not there" in {
+        UserAnswers("id", Json.obj("other" -> "keep")).without("request").data mustEqual Json.obj("other" -> "keep")
+      }
+    }
+
     "withoutJourneyData" - {
 
       "must remove request, authorise, delete, submission and codeEntry and keep everything else" in {

@@ -17,7 +17,7 @@
 package connectors
 
 import com.github.tomakehurst.wiremock.client.WireMock.*
-import models.AgentListCounts
+import models.{AgentListCounts, AuthRequestItem, GetItemsResponse}
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
@@ -107,6 +107,32 @@ class OnlineAgentAuthorisationsConnectorSpec
 
           slowConnector.countAgentLists("V3264H").failed.futureValue mustBe an[Exception]
         }
+      }
+    }
+  
+    "getItems" - {
+
+      val getItemsUrl = "/online-agent-authorisations/get-items"
+
+      "must send the agent code, status and page and return the page" in {
+
+        wireMockServer.stubFor(
+          post(urlEqualTo(getItemsUrl))
+            .withRequestBody(equalToJson("""{ "agentId": "V3264H", "status": 1, "startCount": 0, "incCount": 30 }"""))
+            .willReturn(okJson("""{ "totalItems": 2, "requests": [ { "authReqId": 42, "service": "SA", "status": 1 } ] }"""))
+        )
+
+        connector.getItems("V3264H", 1, 0, 30).futureValue mustBe GetItemsResponse(2, Seq(AuthRequestItem(42, "SA", 1)))
+      }
+
+      "must fail with an UpstreamErrorResponse when the backend returns a 5xx" in {
+
+        wireMockServer.stubFor(post(urlEqualTo(getItemsUrl)).willReturn(aResponse().withStatus(SERVICE_UNAVAILABLE)))
+
+        val error = connector.getItems("V3264H", 1, 0, 30).failed.futureValue
+
+        error mustBe an[UpstreamErrorResponse]
+        error.asInstanceOf[UpstreamErrorResponse].statusCode mustBe SERVICE_UNAVAILABLE
       }
     }
   }

@@ -21,6 +21,7 @@
 @import uk.gov.hmrc.govukfrontend.views.html.components._
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage._
 @import views.html.helper.CSPNonce
+@import viewmodels.ServiceNavItem
 
 @this(
     appConfig: FrontendAppConfig,
@@ -30,7 +31,7 @@
     hmrcStandardPage: HmrcStandardPage
 )
 
-@(pageTitle: String, showBackLink: Boolean = true, timeout: Boolean = true, showSignOut: Boolean = true, showHmrcBanner: Boolean = false, isFullWidth: Boolean = false)(contentBlock: Html)(implicit rh: RequestHeader, messages: Messages)
+@(pageTitle: String, showBackLink: Boolean = true, timeout: Boolean = true, showSignOut: Boolean = true, showHmrcBanner: Boolean = false, isFullWidth: Boolean = false, backLinkUrl: Option[String] = None, serviceNavigation: Option[ServiceNavItem] = None)(contentBlock: Html)(implicit rh: RequestHeader, messages: Messages)
 
 @head = {
 
@@ -49,6 +50,22 @@
             message             = Some(messages("timeout.message")),
             language            = Some(messages.lang.code)
         ))
+    }
+}
+
+@* A page that passes its own item gets the OAA service navigation, with that item highlighted *@
+@navigation = @{
+    serviceNavigation.map { current =>
+        ServiceNavigation(
+            navigation = ServiceNavItem.values.toSeq.map { item =>
+                ServiceNavigationItem(
+                    content = Text(messages(item.messageKey)),
+                    href    = item.href(appConfig),
+                    active  = item == current,
+                    current = item == current
+                )
+            }
+        )
     }
 }
 
@@ -88,5 +105,7 @@
         phaseBanner = Some(betaBanner(appConfig.feedbackUrl))
     ),
     isWelshTranslationAvailable = appConfig.languageTranslationEnabled,
-    backLink = if (showBackLink) Some(BackLink.mimicsBrowserBackButtonViaJavaScript) else None
+    serviceNavigation = navigation,
+    backLink = backLinkUrl.map(url => BackLink(href = url, content = Text(messages("site.back"))))
+        .orElse(if (showBackLink) Some(BackLink.mimicsBrowserBackButtonViaJavaScript) else None)
 ))(content)

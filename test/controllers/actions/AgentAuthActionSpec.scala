@@ -179,6 +179,21 @@ class AgentAuthActionSpec extends SpecBase {
         contentAsString(result) mustBe "|AGENTCODE1|false"
       }
 
+      "must give the activated enrolments, leaving out ones that are not yet activated" in {
+        val application = applicationBuilder(userAnswers = None).build()
+
+        running(application) {
+          val bodyParsers = application.injector.instanceOf[BodyParsers.Default]
+          val appConfig   = application.injector.instanceOf[FrontendAppConfig]
+          val retrievals  = authRetrievals(enrolments = Set(saAgent, enrolment("IR-CT-AGENT", "IRAgentReference", "CT0001", NotYetActivated), payeAgent))
+
+          val authAction = new AuthenticatedIdentifierAction(new FakeAuthConnector(retrievals), appConfig, bodyParsers)
+          val result     = authAction(request => Results.Ok(s"${request.agent.activatedEnrolments.map(_.key).mkString(",")}|${request.agent.requestServiceCount}"))(FakeRequest())
+
+          contentAsString(result) mustBe "IR-SA-AGENT,IR-PAYE-AGENT|3"
+        }
+      }
+
       "must mark an Assistant as an assistant" in {
 
         val result = runDetails(authRetrievals(credentialRole = Some(Assistant)))

@@ -16,7 +16,7 @@
 
 package models.requests
 
-import models.AgentService
+import models.{AgentEnrolment, AgentService}
 
 /**
  * Everything the auth action learns about the signed-in agent.
@@ -27,6 +27,7 @@ import models.AgentService
  * @param email           used to pre-fill the email address page
  * @param isAssistant     true when the credential role is Assistant (hides admin-only links)
  * @param agentReferences agent reference per activated service (IR_AGENT_REF)
+ * @param activatedEnrolments activated agent enrolments, used for the AC2 service count
  */
 final case class AgentDetails(
   agentCode: String,
@@ -34,8 +35,13 @@ final case class AgentDetails(
   credentialId: String,
   email: Option[String],
   isAssistant: Boolean,
-  agentReferences: Map[AgentService, String]
+  agentReferences: Map[AgentService, String],
+  activatedEnrolments: Seq[AgentEnrolment]
 ):
+
+  /** AC2 service count, as legacy: SA, CT and MGD count 1; PAYE, HMCE-VAT and NOVRN count 2. */
+  val requestServiceCount: Int = activatedEnrolments.map(_.requestCount).sum
+
 
   val activatedServices: Seq[AgentService] =
     AgentService.values.toSeq.filter(agentReferences.contains)
