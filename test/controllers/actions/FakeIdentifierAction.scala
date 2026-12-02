@@ -16,7 +16,7 @@
 
 package controllers.actions
 
-import models.AgentService
+import models.{AgentEnrolment, AgentService}
 import models.requests.{AgentDetails, IdentifierRequest}
 import play.api.mvc._
 
@@ -43,6 +43,7 @@ object FakeIdentifierAction {
     credentialId    = "cred-id",
     email           = Some("agent@example.com"),
     isAssistant     = false,
-    agentReferences = Map(AgentService.SA -> "SA0001")
+    agentReferences = Map(AgentService.SA -> "SA0001"),
+    activatedEnrolments = Seq(AgentEnrolment.SaAgent)
   )
 }

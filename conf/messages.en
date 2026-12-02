@@ -87,3 +87,19 @@ agentEnrolment.IR-PAYE-AGENT    = PAYE for agents (including CIS and ERS)
 agentEnrolment.HMCE-VAT-AGNT    = VAT for agents (including EU VAT refunds, NOVA and VAT MOSS)
 agentEnrolment.HMRC-NOVRN-AGNT  = NOVA for agents (including EU VAT refunds and VAT MOSS)
 agentEnrolment.HMRC-MGD-AGNT    = Machine Games Duty for agents
+
+requestAuthorisationStart.title           = Request authorisation to act for a client
+requestAuthorisationStart.heading         = Request authorisation to act for a client
+requestAuthorisationStart.whatHappensNext = What happens next
+requestAuthorisationStart.singleService   = You can only request authorisation for the one service you are registered for, so you will go straight to your client’s details.
+requestAuthorisationStart.step1           = Choose the tax service. You must be registered for it.
+requestAuthorisationStart.step2           = Enter your client’s details.
+requestAuthorisationStart.step3           = Submit the request.
+requestAuthorisationStart.step4           = We check the details. If they match, we post a letter with an authorisation code to your client within 7 working days. The code expires about 30 days after the letter is sent.
+requestAuthorisationStart.step5           = When your client gives you the code, enter it before it expires. Your client may take a short time to appear in your client list.
+
+serviceNav.authorisations         = Authorisations
+serviceNav.requestAuthorisation   = Request authorisation
+serviceNav.unsubmittedRequests    = Unsubmitted requests
+serviceNav.enterAuthorisationCode = Enter authorisation code
+serviceNav.yourHmrcServices       = Your HMRC services

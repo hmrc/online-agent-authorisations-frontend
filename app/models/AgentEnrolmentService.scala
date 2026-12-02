@@ -16,6 +16,7 @@
 
 package models
 
+import play.api.libs.json.*
 import uk.gov.hmrc.auth.core.Enrolments
 
 enum AgentService(val code: String):
@@ -39,13 +40,23 @@ object AgentService:
   def requestable: Seq[AgentService] =
     AgentService.values.toSeq.filterNot(_ == AgentService.UKVAT)
 
-enum AgentEnrolment(val key: String, val identifier: String, val services: Seq[AgentService]):
-  case SaAgent      extends AgentEnrolment("IR-SA-AGENT",     "IRAgentReference", Seq(AgentService.SA))
-  case CtAgent      extends AgentEnrolment("IR-CT-AGENT",     "IRAgentReference", Seq(AgentService.CT))
-  case PayeAgent    extends AgentEnrolment("IR-PAYE-AGENT",   "IRAgentReference", Seq(AgentService.PAYE, AgentService.CIS, AgentService.ERS))
-  case HmceVatAgent extends AgentEnrolment("HMCE-VAT-AGNT",   "AgentRefNo",       AgentEnrolment.vatServices)
-  case NovrnAgent   extends AgentEnrolment("HMRC-NOVRN-AGNT", "VATAgentRefNo",    AgentEnrolment.vatServices)
-  case MgdAgent     extends AgentEnrolment("HMRC-MGD-AGNT",   "HMRCMGDAGENTREF",  Seq(AgentService.MGD))
+  /** Saved and sent as its code, for example "SA". */
+  implicit val format: Format[AgentService] = Format(
+    Reads.StringReads.flatMap(code => Reads(_ => fromCode(code).fold[JsResult[AgentService]](JsError(s"Unknown service $code"))(JsSuccess(_)))),
+    Writes(service => JsString(service.code))
+  )
+
+/**
+ * @param requestCount how much the enrolment adds to the service count on AC2, as legacy counts it.
+ *                     One service goes straight to the client details form; more than one goes to Select service.
+ */
+enum AgentEnrolment(val key: String, val identifier: String, val services: Seq[AgentService], val requestCount: Int):
+  case SaAgent      extends AgentEnrolment("IR-SA-AGENT",     "IRAgentReference", Seq(AgentService.SA), 1)
+  case CtAgent      extends AgentEnrolment("IR-CT-AGENT",     "IRAgentReference", Seq(AgentService.CT), 1)
+  case PayeAgent    extends AgentEnrolment("IR-PAYE-AGENT",   "IRAgentReference", Seq(AgentService.PAYE, AgentService.CIS, AgentService.ERS), 2)
+  case HmceVatAgent extends AgentEnrolment("HMCE-VAT-AGNT",   "AgentRefNo",       AgentEnrolment.vatServices, 2)
+  case NovrnAgent   extends AgentEnrolment("HMRC-NOVRN-AGNT", "VATAgentRefNo",    AgentEnrolment.vatServices, 2)
+  case MgdAgent     extends AgentEnrolment("HMRC-MGD-AGNT",   "HMRCMGDAGENTREF",  Seq(AgentService.MGD), 1)
 
 object AgentEnrolment:
   private[models] def vatServices: Seq[AgentService] =
@@ -56,6 +67,12 @@ object AgentEnrolment:
 
   def hasNotActivatedEnrolment(enrolments: Enrolments): Boolean =
     notActivated(enrolments).nonEmpty
+
+  /** Enrolments that are activated and carry their agent reference, the same rule as `agentReferences`. */
+  def activated(enrolments: Enrolments): Seq[AgentEnrolment] =
+    AgentEnrolment.values.toSeq.filter { e =>
+      enrolments.getEnrolment(e.key).exists(en => en.isActivated && en.getIdentifier(e.identifier).isDefined)
+    }
 
   def agentReferences(enrolments: Enrolments): Map[AgentService, String] =
     AgentEnrolment.values.foldLeft(Map.empty[AgentService, String]) { (acc, e) =>

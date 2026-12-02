@@ -19,6 +19,7 @@ package models
 import models.AgentService.*
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
+import play.api.libs.json.{JsError, JsString, Json}
 import uk.gov.hmrc.auth.core.{Enrolment, EnrolmentIdentifier, Enrolments}
 
 class AgentEnrolmentSpec extends AnyFreeSpec with Matchers {
@@ -30,6 +31,40 @@ class AgentEnrolmentSpec extends AnyFreeSpec with Matchers {
 
     "must give every enrolment its services" in {
       AgentEnrolment.values.foreach(e => e.services must not be empty)
+    }
+
+    "requestCount" - {
+
+      "must count SA, CT and MGD as 1 and PAYE, HMCE-VAT and NOVRN as 2, as legacy" in {
+        AgentEnrolment.values.map(e => e.key -> e.requestCount).toMap mustBe Map(
+          "IR-SA-AGENT"     -> 1,
+          "IR-CT-AGENT"     -> 1,
+          "HMRC-MGD-AGNT"   -> 1,
+          "IR-PAYE-AGENT"   -> 2,
+          "HMCE-VAT-AGNT"   -> 2,
+          "HMRC-NOVRN-AGNT" -> 2
+        )
+      }
+    }
+
+    "activated" - {
+
+      "must list only the activated enrolments that have their identifier" in {
+        val enrolments = Enrolments(Set(
+          enrolment("IR-SA-AGENT", "IRAgentReference", "SA1"),
+          enrolment("IR-CT-AGENT", "IRAgentReference", "CT1", "NotYetActivated"),
+          Enrolment("HMRC-MGD-AGNT", Nil, "Activated"),
+          enrolment("HMCE-VAT-AGNT", "AgentRefNo", "V1"),
+          enrolment("HMRC-NOVRN-AGNT", "VATAgentRefNo", "N1"),
+          enrolment("IR-SA", "UTR", "123")
+        ))
+
+        AgentEnrolment.activated(enrolments) mustBe Seq(AgentEnrolment.SaAgent, AgentEnrolment.HmceVatAgent, AgentEnrolment.NovrnAgent)
+      }
+
+      "must be empty when nothing is activated" in {
+        AgentEnrolment.activated(Enrolments(Set(enrolment("IR-SA-AGENT", "IRAgentReference", "SA1", "NotYetActivated")))) mustBe empty
+      }
     }
 
     "agentReferences" - {
@@ -146,6 +181,25 @@ class AgentEnrolmentSpec extends AnyFreeSpec with Matchers {
       "must include every other service" in {
         AgentService.requestable mustBe AgentService.values.toSeq.filterNot(_ == UKVAT)
       }
+    }
+  }
+
+  "AgentService (JSON)" - {
+
+    "must write the service code" in {
+      Json.toJson[AgentService](ERS) mustBe JsString("PAYERS")
+    }
+
+    "must read a service code" in {
+      JsString("MGD").as[AgentService] mustBe MGD
+    }
+
+    "must fail to read an unknown code" in {
+      JsString("NOPE").validate[AgentService] mustBe a[JsError]
+    }
+
+    "must fail to read a value that is not a string" in {
+      Json.obj().validate[AgentService] mustBe a[JsError]
     }
   }
 }
