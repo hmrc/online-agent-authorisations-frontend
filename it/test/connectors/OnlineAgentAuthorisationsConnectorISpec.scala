@@ -21,7 +21,7 @@ import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig
 import com.github.tomakehurst.wiremock.http.Fault
-import models.AgentListCounts
+import models.{AgentListCounts, AuthRequestItem, GetItemsResponse}
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
@@ -226,6 +226,48 @@ class OnlineAgentAuthorisationsConnectorISpec
 
         server.verify(1, postRequestedFor(urlPathEqualTo(countAgentListsUrl)))
         server.verify(0, getRequestedFor(anyUrl()))
+      }
+    }
+  
+    "getItems" - {
+
+      val getItemsUrl  = "/online-agent-authorisations/get-items"
+      val itemsRequest = Json.obj("agentId" -> testAgentCode, "status" -> 1, "startCount" -> 0, "incCount" -> 30).toString()
+
+      def stubGetItems(status: Int, body: String): Unit =
+        server.stubFor(
+          post(urlPathEqualTo(getItemsUrl))
+            .withRequestBody(equalToJson(itemsRequest))
+            .willReturn(aResponse().withStatus(status).withHeader("Content-Type", "application/json").withBody(body))
+        )
+
+      "must return the page when the backend returns 200 OK" in {
+        stubGetItems(200, Json.obj("totalItems" -> 29, "requests" -> Json.arr(Json.obj("authReqId" -> 42, "service" -> "SA", "status" -> 1))).toString())
+
+        connector.getItems(testAgentCode, 1, 0, 30).futureValue mustBe GetItemsResponse(29, Seq(AuthRequestItem(42, "SA", 1)))
+
+        server.verify(1, postRequestedFor(urlPathEqualTo(getItemsUrl)).withRequestBody(equalToJson(itemsRequest)))
+      }
+
+      "must throw UpstreamErrorResponse when the backend returns 500 Internal Server Error" in {
+        stubGetItems(500, "Internal Server Error")
+
+        val result = connector.getItems(testAgentCode, 1, 0, 30).failed.futureValue
+
+        result mustBe an[UpstreamErrorResponse]
+        result.asInstanceOf[UpstreamErrorResponse].statusCode mustBe 500
+      }
+
+      "must handle connection errors when the backend is unavailable" in {
+        server.stubFor(post(urlPathEqualTo(getItemsUrl)).willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)))
+
+        connector.getItems(testAgentCode, 1, 0, 30).failed.futureValue mustBe a[Throwable]
+      }
+
+      "must handle a JSON response with missing fields" in {
+        stubGetItems(200, Json.obj("requests" -> Json.arr()).toString())
+
+        connector.getItems(testAgentCode, 1, 0, 30).failed.futureValue mustBe a[JsValidationException]
       }
     }
   }

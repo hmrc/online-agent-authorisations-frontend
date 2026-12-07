@@ -17,7 +17,7 @@
 package connectors
 
 import config.FrontendAppConfig
-import models.AgentListCounts
+import models.{AgentListCounts, GetItemsResponse}
 import play.api.libs.json.Json
 import play.api.libs.ws.writeableOf_JsValue
 import uk.gov.hmrc.http.HttpReads.Implicits.*
@@ -41,4 +41,10 @@ class OnlineAgentAuthorisationsConnector @Inject()(
       .post(url"$baseUrl/online-agent-authorisations/count-agent-lists")
       .withBody(Json.obj("agentCode" -> agentCode))
       .execute[AgentListCounts]
+  
+  def getItems(agentCode: String, status: Int, startCount: Int, incCount: Int)(implicit hc: HeaderCarrier): Future[GetItemsResponse] =
+    http
+      .post(url"$baseUrl/online-agent-authorisations/get-items")
+      .withBody(Json.obj("agentId" -> agentCode, "status" -> status, "startCount" -> startCount, "incCount" -> incCount))
+      .execute[GetItemsResponse]
 }

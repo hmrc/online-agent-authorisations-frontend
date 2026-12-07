@@ -18,19 +18,17 @@
 @import models.AgentListCounts
 @import models.requests.AgentDetails
 @import viewmodels.CardLink
+@import controllers.agentAuthorisation.OaaUrls
 
 @this(
-        layout: templates.Layout,
-        card: components.Card,
-        gridRow: components.GridRow,
+        layout: views.html.templates.Layout,
+        card: views.html.components.Card,
+        gridRow: views.html.components.GridRow,
         govukInsetText: GovukInsetText,
         appConfig: FrontendAppConfig
 )
 
 @(counts: AgentListCounts, agent: AgentDetails)(implicit request: Request[_], messages: Messages)
-
-@* TODO: swap for reverse routes once AC2, AC6, AC13, YA2 and YA5 exist *@
-@oaaPage(path: String) = @{ s"${controllers.routes.AuthorisationsController.onPageLoad().url}/$path" }
 
 @adminLinks = @{
     if (agent.isAssistant) Nil
@@ -49,13 +47,13 @@
 
     @gridRow(
         card("manage-authorisations", messages("authorisations.manage.title"), Seq(
-            CardLink("request-authorisation", messages("authorisations.manage.request"), oaaPage("request-authorisation")),
-            CardLink("unsubmitted-requests", messages("authorisations.manage.unsubmitted", counts.unsubmitted), oaaPage("unsubmitted-requests")),
-            CardLink("pending-requests", messages("authorisations.manage.pending", counts.submitted), oaaPage("pending-requests"))
+            CardLink("request-authorisation", messages("authorisations.manage.request"), controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url),
+            CardLink("unsubmitted-requests", messages("authorisations.manage.unsubmitted", counts.unsubmitted), OaaUrls.unsubmittedRequests),
+            CardLink("pending-requests", messages("authorisations.manage.pending", counts.submitted), OaaUrls.pendingRequests)
         )),
         card("your-account", messages("authorisations.account.title"), Seq(
-            CardLink("change-details", messages("authorisations.account.changeDetails"), oaaPage("your-account/change-details")),
-            CardLink("change-password", messages("authorisations.account.changePassword"), oaaPage("your-account/change-password"))
+            CardLink("change-details", messages("authorisations.account.changeDetails"), OaaUrls.changeDetails),
+            CardLink("change-password", messages("authorisations.account.changePassword"), OaaUrls.changePassword)
         ) ++ adminLinks)
     )
 

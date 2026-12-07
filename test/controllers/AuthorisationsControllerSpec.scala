@@ -36,7 +36,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import repositories.SessionRepository
 import uk.gov.hmrc.http.UpstreamErrorResponse
-import views.html.AuthorisationsView
+import views.html.agentAuthorisation.AuthorisationsView
 
 import scala.concurrent.{ExecutionContext, Future}
 

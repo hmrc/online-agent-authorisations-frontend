@@ -66,7 +66,11 @@ final case class UserAnswers(
 
   /** Removes the journey sections so a new request starts clean, keeping any other data. */
   def withoutJourneyData: UserAnswers =
-    copy(data = UserAnswers.journeySections.foldLeft(data)(_ - _))
+    without(UserAnswers.journeySections*)
+
+  /** Removes the named top-level sections of `data`, keeping the rest. */
+  def without(sections: String*): UserAnswers =
+    copy(data = sections.foldLeft(data)(_ - _))
 }
 
 object UserAnswers {

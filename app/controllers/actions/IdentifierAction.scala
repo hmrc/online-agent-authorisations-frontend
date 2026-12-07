@@ -42,7 +42,6 @@ class AuthenticatedIdentifierAction @Inject()(
                                              )(implicit val executionContext: ExecutionContext)
   extends IdentifierAction with AuthorisedFunctions with Logging {
 
-  // agentInformation carries both the agent code and the agent ID
   private val retrievals =
     Retrievals.internalId and Retrievals.affinityGroup and Retrievals.agentInformation and
       Retrievals.credentials and Retrievals.email and Retrievals.allEnrolments and Retrievals.credentialRole
@@ -53,7 +52,6 @@ class AuthenticatedIdentifierAction @Inject()(
 
     implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
-    // Auth failures are handled here; anything the page itself throws (such as a backend error) is left to the error handler
     val identified: Future[Either[Result, IdentifierRequest[A]]] =
       authorised().retrieve(retrievals) {
         case Some(internalId) ~ Some(AffinityGroup.Agent) ~ AgentInformation(agentId, Some(agentCode), _) ~ Some(credentials) ~
@@ -78,7 +76,8 @@ class AuthenticatedIdentifierAction @Inject()(
                 credentialId    = credentials.providerId,
                 email           = email,
                 isAssistant     = credentialRole.contains(Assistant),
-                agentReferences = agentReferences
+                agentReferences = agentReferences,
+                activatedEnrolments = AgentEnrolment.activated(enrolments)
               )
             )))
           }
