@@ -32,24 +32,22 @@ enum AgentService(val code: String):
   case MOSSNU extends AgentService("MOSSNU")
   case MGD    extends AgentService("MGD")
 
+  override def toString: String = code
+
 object AgentService:
 
   def fromCode(code: String): Option[AgentService] =
     AgentService.values.find(_.code == code)
 
-  def requestable: Seq[AgentService] =
-    AgentService.values.toSeq.filterNot(_ == AgentService.UKVAT)
+  val requestable: Seq[AgentService] =
+    Seq(PAYE, CIS, ERS, CT, SA, EUVAT, NOVA, MOSS, MOSSNU, MGD)
 
-  /** Saved and sent as its code, for example "SA". */
   implicit val format: Format[AgentService] = Format(
     Reads.StringReads.flatMap(code => Reads(_ => fromCode(code).fold[JsResult[AgentService]](JsError(s"Unknown service $code"))(JsSuccess(_)))),
     Writes(service => JsString(service.code))
   )
 
-/**
- * @param requestCount how much the enrolment adds to the service count on AC2, as legacy counts it.
- *                     One service goes straight to the client details form; more than one goes to Select service.
- */
+
 enum AgentEnrolment(val key: String, val identifier: String, val services: Seq[AgentService], val requestCount: Int):
   case SaAgent      extends AgentEnrolment("IR-SA-AGENT",     "IRAgentReference", Seq(AgentService.SA), 1)
   case CtAgent      extends AgentEnrolment("IR-CT-AGENT",     "IRAgentReference", Seq(AgentService.CT), 1)
@@ -68,7 +66,6 @@ object AgentEnrolment:
   def hasNotActivatedEnrolment(enrolments: Enrolments): Boolean =
     notActivated(enrolments).nonEmpty
 
-  /** Enrolments that are activated and carry their agent reference, the same rule as `agentReferences`. */
   def activated(enrolments: Enrolments): Seq[AgentEnrolment] =
     AgentEnrolment.values.toSeq.filter { e =>
       enrolments.getEnrolment(e.key).exists(en => en.isActivated && en.getIdentifier(e.identifier).isDefined)
