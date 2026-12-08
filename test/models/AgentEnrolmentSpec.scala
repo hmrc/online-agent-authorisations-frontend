@@ -179,7 +179,11 @@ class AgentEnrolmentSpec extends AnyFreeSpec with Matchers {
       }
 
       "must include every other service" in {
-        AgentService.requestable mustBe AgentService.values.toSeq.filterNot(_ == UKVAT)
+        AgentService.requestable must contain theSameElementsAs AgentService.values.toSeq.filterNot(_ == UKVAT)
+      }
+
+      "must be in the fixed AC3 order: PAYE services, CT, SA, VAT services, MGD" in {
+        AgentService.requestable.map(_.code) mustBe Seq("PAYE", "CIS", "PAYERS", "CT", "SA", "EUVAT", "NOVA", "MOSS", "MOSSNU", "MGD")
       }
     }
   }

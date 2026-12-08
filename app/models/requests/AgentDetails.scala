@@ -39,17 +39,17 @@ final case class AgentDetails(
   activatedEnrolments: Seq[AgentEnrolment]
 ):
 
-  /** AC2 service count, as legacy: SA, CT and MGD count 1; PAYE, HMCE-VAT and NOVRN count 2. */
   val requestServiceCount: Int = activatedEnrolments.map(_.requestCount).sum
-
 
   val activatedServices: Seq[AgentService] =
     AgentService.values.toSeq.filter(agentReferences.contains)
 
+  val requestableServices: Seq[AgentService] =
+    AgentService.requestable.filter(activatedServices.contains)
+
   def agentReference(service: AgentService): Option[String] =
     agentReferences.get(service)
 
-  /** `<agent ID>-<agent code>` as legacy shows it, or just the agent code when there is no agent ID. */
   val governmentGatewayIdentifier: String =
     agentId.filter(_.nonEmpty).fold(agentCode)(id => s"$id-$agentCode")
 

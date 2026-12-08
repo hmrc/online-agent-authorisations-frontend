@@ -26,3 +26,6 @@ GET        /activate-your-enrolment                      controllers.ActivateAge
 
 GET         /agent-authorisation/request-authorisation   controllers.agentAuthorisation.RequestAuthorisationStartController.onPageLoad()
 POST        /agent-authorisation/request-authorisation   controllers.agentAuthorisation.RequestAuthorisationStartController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/select-service   controllers.agentAuthorisation.RequestAuthorisationServiceSelectController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/select-service   controllers.agentAuthorisation.RequestAuthorisationServiceSelectController.onSubmit()

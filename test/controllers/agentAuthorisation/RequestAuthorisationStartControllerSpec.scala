@@ -285,7 +285,7 @@ class RequestAuthorisationStartControllerSpec extends SpecBase with MockitoSugar
             val result = post(app)
 
             status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual OaaUrls.selectService
+            redirectLocation(result).value mustEqual routes.RequestAuthorisationServiceSelectController.onPageLoad().url
           }
         }
       }

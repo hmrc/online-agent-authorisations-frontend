@@ -54,7 +54,7 @@ class RequestAuthorisationStartController @Inject()(
   }
 
   def onSubmit: Action[AnyContent] = identify {
-    Redirect(OaaUrls.selectService)
+    Redirect(routes.RequestAuthorisationServiceSelectController.onPageLoad())
   }
 
   private def withinRequestLimit(agent: AgentDetails)(block: => Future[Result])(implicit hc: HeaderCarrier): Future[Result] =

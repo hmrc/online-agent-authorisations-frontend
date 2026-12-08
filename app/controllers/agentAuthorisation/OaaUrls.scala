@@ -16,6 +16,8 @@
 
 package controllers.agentAuthorisation
 
+import models.AgentService
+
 
 /**
  * URLs of OAA pages that don't have a controller yet.
@@ -27,8 +29,20 @@ object OaaUrls {
 
   private def requestAuthorisation: String = controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
 
-  /** AC3 Select service: sends a one-service agent straight on, otherwise shows the service checkboxes */
-  def selectService: String = s"$requestAuthorisation/select-service"
+  def clientDetails(service: AgentService): String = s"$requestAuthorisation/${clientDetailsSlugs(service)}/client-details"
+
+  val clientDetailsSlugs: Map[AgentService, String] = Map(
+    AgentService.SA     -> "self-assessment",
+    AgentService.CT     -> "corporation-tax",
+    AgentService.PAYE   -> "paye",
+    AgentService.CIS    -> "construction-industry-scheme",
+    AgentService.ERS    -> "employment-related-securities",
+    AgentService.EUVAT  -> "vat-eu-refunds",
+    AgentService.NOVA   -> "notification-of-vehicle-arrivals",
+    AgentService.MOSS   -> "moss-union",
+    AgentService.MOSSNU -> "moss-non-union",
+    AgentService.MGD    -> "machine-games-duty"
+  )
 
   /** AC6 Unsubmitted requests */
   def unsubmittedRequests: String = s"$authorisations/unsubmitted-requests"
