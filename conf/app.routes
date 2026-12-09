@@ -24,8 +24,34 @@ GET         /unauthorised                                controllers.Unauthorise
 
 GET        /activate-your-enrolment                      controllers.ActivateAgentEnrolmentController.onPageLoad()
 
-GET         /agent-authorisation/request-authorisation   controllers.agentAuthorisation.RequestAuthorisationStartController.onPageLoad()
-POST        /agent-authorisation/request-authorisation   controllers.agentAuthorisation.RequestAuthorisationStartController.onSubmit()
+GET         /agent-authorisation/request-authorisation   controllers.requestAuthorisation.RequestAuthorisationStartController.onPageLoad()
+POST        /agent-authorisation/request-authorisation   controllers.requestAuthorisation.RequestAuthorisationStartController.onSubmit()
 
-GET         /agent-authorisation/request-authorisation/select-service   controllers.agentAuthorisation.RequestAuthorisationServiceSelectController.onPageLoad()
-POST        /agent-authorisation/request-authorisation/select-service   controllers.agentAuthorisation.RequestAuthorisationServiceSelectController.onSubmit()
+GET         /agent-authorisation/request-authorisation/select-service   controllers.requestAuthorisation.RequestAuthorisationServiceSelectController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/select-service   controllers.requestAuthorisation.RequestAuthorisationServiceSelectController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/request-added                          controllers.requestAuthorisation.RequestAddedController.onPageLoad()
+
+GET         /agent-authorisation/request-authorisation/self-assessment/unique-taxpayer-reference controllers.requestAuthorisation.sa.RequestAuthorisationSaUTRController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/unique-taxpayer-reference controllers.requestAuthorisation.sa.RequestAuthorisationSaUTRController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/know-national-insurance-number controllers.requestAuthorisation.sa.RequestAuthorisationSaNINeededController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/know-national-insurance-number controllers.requestAuthorisation.sa.RequestAuthorisationSaNINeededController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/national-insurance-number controllers.requestAuthorisation.sa.RequestAuthorisationSaNIController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/national-insurance-number controllers.requestAuthorisation.sa.RequestAuthorisationSaNIController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/live-abroad           controllers.requestAuthorisation.sa.RequestAuthorisationSaLiveAbroadController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/live-abroad           controllers.requestAuthorisation.sa.RequestAuthorisationSaLiveAbroadController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/postcode              controllers.requestAuthorisation.sa.RequestAuthorisationSaPostcodeController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/postcode              controllers.requestAuthorisation.sa.RequestAuthorisationSaPostcodeController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/add-your-reference    controllers.requestAuthorisation.sa.RequestAuthorisationSaRefNeededController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/add-your-reference    controllers.requestAuthorisation.sa.RequestAuthorisationSaRefNeededController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/your-reference        controllers.requestAuthorisation.sa.RequestAuthorisationSaClientRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/self-assessment/your-reference        controllers.requestAuthorisation.sa.RequestAuthorisationSaClientRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/self-assessment/check-your-answers    controllers.requestAuthorisation.sa.RequestAuthorisationSaCheckYourAnswersController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/self-assessment/check-your-answers    controllers.requestAuthorisation.sa.RequestAuthorisationSaCheckYourAnswersController.onSubmit()

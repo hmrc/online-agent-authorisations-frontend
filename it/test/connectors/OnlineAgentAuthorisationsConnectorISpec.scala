@@ -270,5 +270,48 @@ class OnlineAgentAuthorisationsConnectorISpec
         connector.getItems(testAgentCode, 1, 0, 30).failed.futureValue mustBe a[JsValidationException]
       }
     }
+
+    "addItem" - {
+
+      val addItemUrl = "/online-agent-authorisations/add-item"
+      val request = models.AddItemRequest("SA0001", "SA", None, 1, testAgentCode, "UTR^1897676568|NINO^|POSTCODE^|ABROADSIGNAL^Y|", emailAddress = Some("test@example.com"), userId = "cred-123")
+      val expectedBody =
+        s"""{ "irAgentRef": "SA0001", "service": "SA", "agentOwnRef": null, "status": 1, "gwAgentId": "$testAgentCode",
+           |  "knownFacts": "UTR^1897676568|NINO^|POSTCODE^|ABROADSIGNAL^Y|", "clientName": "", "authCode": "", "expiryDate": null,
+           |  "tryCount": 0, "batchId": null, "batchDate": null, "emailAddress": "test@example.com", "channel": null, "userId": "cred-123" }""".stripMargin
+
+      def stubAddItem(status: Int, body: String): Unit =
+        server.stubFor(
+          post(urlPathEqualTo(addItemUrl))
+            .withRequestBody(equalToJson(expectedBody))
+            .willReturn(aResponse().withStatus(status).withHeader("Content-Type", "application/json").withBody(body))
+        )
+
+      "must send the request, with nulls, and return the request ID" in {
+        stubAddItem(200, """{ "authReqId": 42 }""")
+
+        connector.addItem(request).futureValue mustBe models.AddItemResponse(42)
+
+        server.verify(1, postRequestedFor(urlPathEqualTo(addItemUrl)).withRequestBody(equalToJson(expectedBody)))
+      }
+
+      "must return -1 for a duplicate" in {
+        stubAddItem(200, """{ "authReqId": -1 }""")
+
+        connector.addItem(request).futureValue.isDuplicate mustBe true
+      }
+
+      "must throw UpstreamErrorResponse when the backend returns 500 Internal Server Error" in {
+        stubAddItem(500, "Internal Server Error")
+
+        connector.addItem(request).failed.futureValue mustBe an[UpstreamErrorResponse]
+      }
+
+      "must handle connection errors when the backend is unavailable" in {
+        server.stubFor(post(urlPathEqualTo(addItemUrl)).willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)))
+
+        connector.addItem(request).failed.futureValue mustBe a[Throwable]
+      }
+    }
   }
 }

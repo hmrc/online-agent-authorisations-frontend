@@ -1,0 +1,33 @@
+/*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package forms.requestAuthorisation.sa
+
+import forms.mappings.Mappings
+import play.api.data.Form
+
+import javax.inject.Inject
+
+/** Asked only when the agent wants a reference, so it is required: 1 to 20 of letters, numbers, spaces and . - / ( ) ' & , */
+class RequestAuthorisationSaClientRefFormProvider @Inject() extends Mappings {
+
+  def apply(): Form[String] =
+    Form(
+      "value" -> text("requestAuthorisationSaClientRef.error.required")
+        .transform[String](_.trim, identity)
+        .verifying(regexp("""^[A-Za-z0-9 .\-/()'&,]{1,20}$""", "requestAuthorisationSaClientRef.error.format"))
+    )
+}

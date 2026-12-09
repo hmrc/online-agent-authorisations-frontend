@@ -76,7 +76,7 @@ final case class UserAnswers(
 object UserAnswers {
 
   /** Sections of `data` that belong to a single journey and are cleared on the AC1 landing page. */
-  val journeySections: Seq[String] = Seq("request", "authorise", "delete", "submission", "codeEntry")
+  val journeySections: Seq[String] = Seq("request", "requestAdded", "authorise", "delete", "submission", "codeEntry")
 
   val reads: Reads[UserAnswers] = {
 

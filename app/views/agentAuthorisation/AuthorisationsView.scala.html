@@ -47,7 +47,7 @@
 
     @gridRow(
         card("manage-authorisations", messages("authorisations.manage.title"), Seq(
-            CardLink("request-authorisation", messages("authorisations.manage.request"), controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url),
+            CardLink("request-authorisation", messages("authorisations.manage.request"), controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url),
             CardLink("unsubmitted-requests", messages("authorisations.manage.unsubmitted", counts.unsubmitted), OaaUrls.unsubmittedRequests),
             CardLink("pending-requests", messages("authorisations.manage.pending", counts.submitted), OaaUrls.pendingRequests)
         )),

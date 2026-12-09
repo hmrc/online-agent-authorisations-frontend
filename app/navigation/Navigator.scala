@@ -17,20 +17,22 @@
 package navigation
 
 import javax.inject.{Inject, Singleton}
-
 import play.api.mvc.Call
 import controllers.routes
-import pages._
-import models._
+import pages.*
+import models.*
+import navigation.requestAuthorisation.sa.SaJourney
 
 @Singleton
-class Navigator @Inject()() {
+class Navigator @Inject()(saJourney: SaJourney) {
 
   private val normalRoutes: Page => UserAnswers => Call = {
+    case page if saJourney.pages.contains(page) => answers => saJourney.nextPage(page, NormalMode, answers)
     case _ => _ => routes.IndexController.onPageLoad()
   }
 
   private val checkRouteMap: Page => UserAnswers => Call = {
+    case page if saJourney.pages.contains(page) => answers => saJourney.nextPage(page, CheckMode, answers)
     case _ => _ => routes.CheckYourAnswersController.onPageLoad()
   }
 

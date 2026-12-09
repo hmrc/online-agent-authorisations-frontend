@@ -1,0 +1,87 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import controllers.agentAuthorisation.OaaUrls
+@import models.requestAuthorisation.RequestAdded
+@import viewmodels.ServiceNavItem
+@import views.html.helper.CSPNonce
+
+@this(
+    layout: views.html.templates.Layout,
+    govukPanel: GovukPanel,
+    govukSummaryList: GovukSummaryList,
+    govukButton: GovukButton
+)
+
+@(requestAdded: RequestAdded)(implicit request: Request[_], messages: Messages)
+
+@serviceName = @{ messages(s"requestAuthorisationServiceSelect.${requestAdded.service.code}") }
+
+@rows = @{
+    SummaryListRowViewModel(key = Key(Text(messages("requestAdded.service"))), value = ValueViewModel(Text(serviceName))) +:
+    (requestAdded.identifiers.map { identifier =>
+        SummaryListRowViewModel(key = Key(Text(messages(identifier.labelKey))), value = ValueViewModel(Text(identifier.value)))
+    } ++ requestAdded.clientRef.map { ref =>
+        SummaryListRowViewModel(key = Key(Text(messages("requestAdded.clientRef"))), value = ValueViewModel(Text(ref)))
+    })
+}
+
+@layout(
+    pageTitle         = titleNoForm(messages("requestAdded.title")),
+    showBackLink      = false,
+    serviceNavigation = Some(ServiceNavItem.RequestAuthorisation)
+) {
+
+    @govukPanel(Panel(
+        title   = Text(messages("requestAdded.panel.heading")),
+        content = Text(messages("requestAdded.panel.content", serviceName))
+    ))
+
+    @govukSummaryList(SummaryListViewModel(rows).withAttribute("id" -> "request-added-details"))
+
+    <p class="govuk-body">
+        <a href="#" id="print-link" class="govuk-link">@messages("requestAdded.print")</a>
+    </p>
+
+    <h2 class="govuk-heading-m">@messages("requestAdded.next.heading")</h2>
+    <p class="govuk-body">@messages("requestAdded.next.p1")</p>
+    <p class="govuk-body">@messages("requestAdded.next.p2")</p>
+
+    <div class="govuk-button-group">
+        @govukButton(
+            ButtonViewModel(messages("requestAdded.button.unsubmitted"))
+                .asLink(OaaUrls.unsubmittedRequests)
+                .withAttribute("id" -> "view-unsubmitted")
+        )
+        @govukButton(
+            ButtonViewModel(messages("requestAdded.button.another"))
+                .asSecondaryButton()
+                .asLink(controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url)
+                .withAttribute("id" -> "request-another")
+        )
+    </div>
+
+    <p class="govuk-body">
+        <a href="@controllers.routes.AuthorisationsController.onPageLoad().url" id="return-to-authorisations" class="govuk-link">@messages("requestAdded.return")</a>
+    </p>
+
+    <script @{CSPNonce.attr}>
+        document.getElementById("print-link").addEventListener("click", function(e) {
+            e.preventDefault();
+            window.print();
+        });
+    </script>
+}

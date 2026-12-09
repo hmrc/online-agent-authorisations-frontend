@@ -20,7 +20,6 @@ import config.FrontendAppConfig
 import controllers.agentAuthorisation.OaaUrls
 import controllers.routes
 
-/** Items in the OAA service navigation bar. A page passes the one to highlight to the layout. */
 enum ServiceNavItem(val messageKey: String):
   case Authorisations         extends ServiceNavItem("serviceNav.authorisations")
   case RequestAuthorisation   extends ServiceNavItem("serviceNav.requestAuthorisation")
@@ -30,7 +29,7 @@ enum ServiceNavItem(val messageKey: String):
 
   def href(appConfig: FrontendAppConfig): String = this match
     case Authorisations         => routes.AuthorisationsController.onPageLoad().url
-    case RequestAuthorisation   => controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
+    case RequestAuthorisation   => controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
     case UnsubmittedRequests    => OaaUrls.unsubmittedRequests
     case EnterAuthorisationCode => OaaUrls.pendingRequests
     case YourHmrcServices       => appConfig.yourHmrcServicesUrl

@@ -40,11 +40,11 @@
 
 @layout(
     pageTitle         = title(form, messages("requestAuthorisationServiceSelect.title")),
-    backLinkUrl       = Some(controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url),
+    backLinkUrl       = Some(controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url),
     serviceNavigation = Some(ServiceNavItem.RequestAuthorisation)
 ) {
 
-    @formHelper(action = controllers.agentAuthorisation.routes.RequestAuthorisationServiceSelectController.onSubmit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.requestAuthorisation.routes.RequestAuthorisationServiceSelectController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         @if(form.errors.nonEmpty) {
             @govukErrorSummary(ErrorSummaryViewModel(form, errorLinkOverrides = Map("value" -> "value_0")))

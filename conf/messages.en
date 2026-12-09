@@ -129,3 +129,74 @@ requestAuthorisationServiceSelect.MGD            = Machine Games Duty
 requestAuthorisationServiceSelect.MGD.hint       = You’ll need their Machine Games Duty registration number and business postcode
 
 serviceNotActivated.heading = You need to activate {0} for agents first
+
+requestAuthorisationSa.caption = Self Assessment
+
+requestAuthorisationSaUTR.title                 = What is your client’s Unique Taxpayer Reference (UTR)?
+requestAuthorisationSaUTR.heading               = What is your client’s Unique Taxpayer Reference (UTR)?
+requestAuthorisationSaUTR.hint                  = This is 10 numbers, for example 12345 67890
+requestAuthorisationSaUTR.error.required        = Enter your client’s Unique Taxpayer Reference (UTR)
+requestAuthorisationSaUTR.error.format          = Enter your client’s Unique Taxpayer Reference (UTR) in the correct format
+requestAuthorisationSaUTR.checkYourAnswersLabel = Unique Taxpayer Reference (UTR)
+requestAuthorisationSaUTR.change.hidden         = your client’s Unique Taxpayer Reference (UTR)
+
+requestAuthorisationSaNINeeded.title                 = Do you know your client’s National Insurance number?
+requestAuthorisationSaNINeeded.heading               = Do you know your client’s National Insurance number?
+requestAuthorisationSaNINeeded.error.required        = Select yes if you know your client’s National Insurance number
+requestAuthorisationSaNINeeded.checkYourAnswersLabel = Know their National Insurance number
+requestAuthorisationSaNINeeded.change.hidden         = whether you know your client’s National Insurance number
+
+requestAuthorisationSaNI.title                 = What is your client’s National Insurance number?
+requestAuthorisationSaNI.heading               = What is your client’s National Insurance number?
+requestAuthorisationSaNI.hint                  = For example, QQ 12 34 56 C
+requestAuthorisationSaNI.error.required        = Enter your client’s National Insurance number
+requestAuthorisationSaNI.error.format          = Enter a National Insurance number in the correct format
+requestAuthorisationSaNI.checkYourAnswersLabel = National Insurance number
+requestAuthorisationSaNI.change.hidden         = your client’s National Insurance number
+
+requestAuthorisationSaLiveAbroad.title                 = Does your client live abroad?
+requestAuthorisationSaLiveAbroad.heading               = Does your client live abroad?
+requestAuthorisationSaLiveAbroad.error.required        = Select yes if your client lives abroad
+requestAuthorisationSaLiveAbroad.checkYourAnswersLabel = Lives abroad
+requestAuthorisationSaLiveAbroad.change.hidden         = whether your client lives abroad
+
+requestAuthorisationSaPostcode.title                 = What is your client’s postcode?
+requestAuthorisationSaPostcode.heading               = What is your client’s postcode?
+requestAuthorisationSaPostcode.error.required        = Enter your client’s postcode
+requestAuthorisationSaPostcode.error.format          = Enter your client’s postcode in the correct format
+requestAuthorisationSaPostcode.checkYourAnswersLabel = Postcode
+requestAuthorisationSaPostcode.change.hidden         = your client’s postcode
+
+requestAuthorisationSaRefNeeded.title                 = Do you want to add your own reference for this client?
+requestAuthorisationSaRefNeeded.heading               = Do you want to add your own reference for this client?
+requestAuthorisationSaRefNeeded.hint                  = This can help you find the request in your list of requests.
+requestAuthorisationSaRefNeeded.error.required        = Select yes if you want to add your own reference for this client
+requestAuthorisationSaRefNeeded.checkYourAnswersLabel = Add your own reference
+requestAuthorisationSaRefNeeded.change.hidden         = whether you want to add your own reference
+
+requestAuthorisationSaClientRef.title                 = What is your reference for this client?
+requestAuthorisationSaClientRef.heading               = What is your reference for this client?
+requestAuthorisationSaClientRef.error.required        = Enter your reference for this client
+requestAuthorisationSaClientRef.error.format          = Your reference must be 20 characters or fewer and only use letters, numbers, spaces and . - / ( ) '' & ,
+requestAuthorisationSaClientRef.checkYourAnswersLabel = Your reference
+requestAuthorisationSaClientRef.change.hidden         = your reference for this client
+
+requestAuthorisationSaCheckYourAnswers.title              = Check your answers before adding the request
+requestAuthorisationSaCheckYourAnswers.heading            = Check your answers before adding the request
+requestAuthorisationSaCheckYourAnswers.addRequest.heading = Add the request
+requestAuthorisationSaCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
+requestAuthorisationSaCheckYourAnswers.addRequest.button  = Add request
+
+# Request added (one success page for every service's journey)
+requestAdded.title               = Request added
+requestAdded.panel.heading       = Request added
+requestAdded.panel.content       = Your {0} request has been added to your unsubmitted requests
+requestAdded.service             = Service
+requestAdded.clientRef           = Your reference
+requestAdded.print               = Print or save a copy of this page
+requestAdded.next.heading        = What happens next
+requestAdded.next.p1             = The request has not been sent to HMRC yet. You need to submit it from your unsubmitted requests.
+requestAdded.next.p2             = You can add requests for other clients first, then submit them all together.
+requestAdded.button.unsubmitted  = View unsubmitted requests
+requestAdded.button.another      = Request another authorisation
+requestAdded.return              = Return to Authorise a client
