@@ -16,6 +16,8 @@
 
 package controllers.agentAuthorisation
 
+import controllers.requestAuthorisation.sa.routes as saRoutes
+import controllers.requestAuthorisation.routes as requestRoutes
 import base.SpecBase
 import connectors.OnlineAgentAuthorisationsConnector
 import controllers.actions.{DataRetrievalAction, FakeDataRetrievalAction, FakeIdentifierAction, IdentifierAction}
@@ -41,7 +43,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with MockitoSugar {
 
-  private lazy val pageRoute: String = routes.RequestAuthorisationServiceSelectController.onPageLoad().url
+  private lazy val pageRoute: String = requestRoutes.RequestAuthorisationServiceSelectController.onPageLoad().url
 
   private val form = new RequestAuthorisationServiceSelectFormProvider()()
 
@@ -138,7 +140,10 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
             val result = get(app)
 
             status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual s"${routes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
+            redirectLocation(result).value mustEqual (
+              if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+              else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
+            )
             savedAnswers(sessionRepository).data mustEqual Json.obj("other" -> Json.obj("keep" -> true), "request" -> Json.obj("service" -> code))
             verifyNoInteractions(connector)
           }
@@ -276,7 +281,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
 
         running(app) {
           contentAsString(get(app)) must include(
-            s"""href="${routes.RequestAuthorisationStartController.onPageLoad().url}" class="govuk-back-link""""
+            s"""href="${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}" class="govuk-back-link""""
           )
         }
       }
@@ -288,7 +293,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
 
         running(app) {
           """govuk-service-navigation__item--active">\s*<a aria-current="page" class="govuk-service-navigation__link" href="([^"]*)"""".r
-            .findFirstMatchIn(contentAsString(get(app))).map(_.group(1)) mustBe Some(routes.RequestAuthorisationStartController.onPageLoad().url)
+            .findFirstMatchIn(contentAsString(get(app))).map(_.group(1)) mustBe Some(requestRoutes.RequestAuthorisationStartController.onPageLoad().url)
         }
       }
 
@@ -300,7 +305,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
         running(app) {
           val content = contentAsString(get(app))
 
-          content must include(s"""action="${routes.RequestAuthorisationServiceSelectController.onSubmit().url}"""")
+          content must include(s"""action="${requestRoutes.RequestAuthorisationServiceSelectController.onSubmit().url}"""")
           content must include("""id="continue"""")
         }
       }
@@ -370,7 +375,10 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
             val result = post(app, Some(code))
 
             status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual s"${routes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
+            redirectLocation(result).value mustEqual (
+              if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+              else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
+            )
 
             val saved = savedAnswers(sessionRepository)
             saved.get(RequestServicePage).value mustEqual service

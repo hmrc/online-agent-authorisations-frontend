@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.mvc.JavascriptLiteral
+import play.api.mvc.{JavascriptLiteral, QueryStringBindable}
 
 sealed trait Mode
 
@@ -24,6 +24,19 @@ case object CheckMode extends Mode
 case object NormalMode extends Mode
 
 object Mode {
+
+  implicit val queryStringBindable: QueryStringBindable[Mode] = new QueryStringBindable[Mode] {
+    override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, Mode]] =
+      params.get(key).flatMap(_.headOption).map {
+        case "change" => Right(CheckMode)
+        case other    => Left(s"Unknown mode $other")
+      }
+
+    override def unbind(key: String, value: Mode): String = value match {
+      case CheckMode  => s"$key=change"
+      case NormalMode => ""
+    }
+  }
 
   implicit val jsLiteral: JavascriptLiteral[Mode] = new JavascriptLiteral[Mode] {
     override def to(value: Mode): String = value match {

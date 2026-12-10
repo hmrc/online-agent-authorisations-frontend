@@ -16,6 +16,7 @@
 
 package controllers.agentAuthorisation
 
+import controllers.requestAuthorisation.routes as requestRoutes
 import base.SpecBase
 import connectors.OnlineAgentAuthorisationsConnector
 import controllers.actions.{FakeDataRetrievalAction, FakeIdentifierAction, IdentifierAction}
@@ -42,7 +43,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class RequestAuthorisationStartControllerSpec extends SpecBase with MockitoSugar {
 
-  private lazy val pageRoute: String = routes.RequestAuthorisationStartController.onPageLoad().url
+  private lazy val pageRoute: String = requestRoutes.RequestAuthorisationStartController.onPageLoad().url
 
   private val ignoreBody: BodyParser[AnyContent] = BodyParsers.utils.ignore[AnyContent](AnyContentAsEmpty)
 
@@ -260,7 +261,7 @@ class RequestAuthorisationStartControllerSpec extends SpecBase with MockitoSugar
         running(app) {
           val content = contentAsString(get(app))
 
-          content must include(s"""<form method="POST" novalidate action="${routes.RequestAuthorisationStartController.onSubmit().url}">""")
+          content must include(s"""<form method="POST" novalidate action="${requestRoutes.RequestAuthorisationStartController.onSubmit().url}">""")
           content must include("""id="continue"""")
         }
       }
@@ -285,7 +286,7 @@ class RequestAuthorisationStartControllerSpec extends SpecBase with MockitoSugar
             val result = post(app)
 
             status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual routes.RequestAuthorisationServiceSelectController.onPageLoad().url
+            redirectLocation(result).value mustEqual requestRoutes.RequestAuthorisationServiceSelectController.onPageLoad().url
           }
         }
       }

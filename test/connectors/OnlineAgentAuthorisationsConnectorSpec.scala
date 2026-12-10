@@ -135,5 +135,29 @@ class OnlineAgentAuthorisationsConnectorSpec
         error.asInstanceOf[UpstreamErrorResponse].statusCode mustBe SERVICE_UNAVAILABLE
       }
     }
+
+    "addItem" - {
+
+      val addItemUrl = "/online-agent-authorisations/add-item"
+      val request = models.AddItemRequest("SA0001", "SA", Some("Joe SA"), 1, "V3264H", "UTR^1897676568|NINO^|POSTCODE^TF3 4ER|ABROADSIGNAL^N|", emailAddress = Some("test@example.com"), userId = "cred-123")
+
+      "must send the request and return the request ID" in {
+
+        wireMockServer.stubFor(
+          post(urlEqualTo(addItemUrl))
+            .withRequestBody(equalToJson(play.api.libs.json.Json.toJson(request).toString))
+            .willReturn(okJson("""{ "authReqId": 42 }"""))
+        )
+
+        connector.addItem(request).futureValue mustBe models.AddItemResponse(42)
+      }
+
+      "must fail with an UpstreamErrorResponse when the backend returns a 5xx" in {
+
+        wireMockServer.stubFor(post(urlEqualTo(addItemUrl)).willReturn(aResponse().withStatus(INTERNAL_SERVER_ERROR)))
+
+        connector.addItem(request).failed.futureValue mustBe an[UpstreamErrorResponse]
+      }
+    }
   }
 }

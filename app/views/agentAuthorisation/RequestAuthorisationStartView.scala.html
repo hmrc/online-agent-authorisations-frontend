@@ -50,7 +50,7 @@
         }
     </ol>
 
-    @formHelper(action = controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onSubmit()) {
+    @formHelper(action = controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onSubmit()) {
         @govukButton(ButtonViewModel(messages("site.continue")).withAttribute("id" -> "continue"))
     }
 }

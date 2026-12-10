@@ -27,9 +27,12 @@ object OaaUrls {
 
   private def authorisations: String = controllers.routes.AuthorisationsController.onPageLoad().url
 
-  private def requestAuthorisation: String = controllers.agentAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
+  private def requestAuthorisation: String = controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
 
-  def clientDetails(service: AgentService): String = s"$requestAuthorisation/${clientDetailsSlugs(service)}/client-details"
+  def clientDetails(service: AgentService): String = service match {
+    case AgentService.SA => controllers.requestAuthorisation.sa.routes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+    case other           => s"$requestAuthorisation/${clientDetailsSlugs(other)}/client-details"
+  }
 
   val clientDetailsSlugs: Map[AgentService, String] = Map(
     AgentService.SA     -> "self-assessment",
@@ -43,6 +46,12 @@ object OaaUrls {
     AgentService.MOSSNU -> "moss-non-union",
     AgentService.MGD    -> "machine-games-duty"
   )
+
+  /** AC5 Already requested (duplicate request) */
+  def alreadyRequested: String = s"$requestAuthorisation/already-requested"
+
+  /** AC8 Maximum requests reached */
+  def limitReached: String = s"$requestAuthorisation/limit-reached"
 
   /** AC6 Unsubmitted requests */
   def unsubmittedRequests: String = s"$authorisations/unsubmitted-requests"
