@@ -21,18 +21,21 @@ import play.api.mvc.Call
 import controllers.routes
 import pages.*
 import models.*
+import navigation.requestAuthorisation.ct.CtJourney
 import navigation.requestAuthorisation.sa.SaJourney
 
 @Singleton
-class Navigator @Inject()(saJourney: SaJourney) {
+class Navigator @Inject()(saJourney: SaJourney, ctJourney: CtJourney) {
 
   private val normalRoutes: Page => UserAnswers => Call = {
     case page if saJourney.pages.contains(page) => answers => saJourney.nextPage(page, NormalMode, answers)
+    case page if ctJourney.pages.contains(page) => answers => ctJourney.nextPage(page, NormalMode, answers)
     case _ => _ => routes.IndexController.onPageLoad()
   }
 
   private val checkRouteMap: Page => UserAnswers => Call = {
     case page if saJourney.pages.contains(page) => answers => saJourney.nextPage(page, CheckMode, answers)
+    case page if ctJourney.pages.contains(page) => answers => ctJourney.nextPage(page, CheckMode, answers)
     case _ => _ => routes.CheckYourAnswersController.onPageLoad()
   }
 
