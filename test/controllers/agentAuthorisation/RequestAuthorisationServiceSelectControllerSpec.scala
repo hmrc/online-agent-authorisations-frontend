@@ -16,6 +16,7 @@
 
 package controllers.agentAuthorisation
 
+import controllers.requestAuthorisation.ct.routes as ctRoutes
 import controllers.requestAuthorisation.sa.routes as saRoutes
 import controllers.requestAuthorisation.routes as requestRoutes
 import base.SpecBase
@@ -142,6 +143,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
             status(result) mustEqual SEE_OTHER
             redirectLocation(result).value mustEqual (
               if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+              else if (code == "CT") ctRoutes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
               else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
             )
             savedAnswers(sessionRepository).data mustEqual Json.obj("other" -> Json.obj("keep" -> true), "request" -> Json.obj("service" -> code))
@@ -377,6 +379,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
             status(result) mustEqual SEE_OTHER
             redirectLocation(result).value mustEqual (
               if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+              else if (code == "CT") ctRoutes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
               else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
             )
 

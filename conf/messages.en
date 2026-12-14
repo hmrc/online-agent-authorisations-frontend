@@ -4,6 +4,7 @@ site.back = Back
 site.remove = Remove
 site.change = Change
 site.no = No
+site.or = or
 site.yes = Yes
 site.continue = Continue
 site.start = Start now
@@ -186,6 +187,61 @@ requestAuthorisationSaCheckYourAnswers.heading            = Check your answers b
 requestAuthorisationSaCheckYourAnswers.addRequest.heading = Add the request
 requestAuthorisationSaCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
 requestAuthorisationSaCheckYourAnswers.addRequest.button  = Add request
+
+requestAuthorisationCt.caption = Corporation Tax
+
+requestAuthorisationCtReference.title                 = What is your client’s Corporation Tax reference?
+requestAuthorisationCtReference.heading               = What is your client’s Corporation Tax reference?
+requestAuthorisationCtReference.hint                  = This is 10 numbers, for example 12345 67890
+requestAuthorisationCtReference.error.required        = Enter your client’s Corporation Tax reference
+requestAuthorisationCtReference.error.format          = Enter your client’s Corporation Tax reference in the correct format
+requestAuthorisationCtReference.checkYourAnswersLabel = CT reference
+requestAuthorisationCtReference.change.hidden         = your client’s Corporation Tax reference
+
+requestAuthorisationCtCompanyDetails.title                 = Which of these can you give us?
+requestAuthorisationCtCompanyDetails.heading               = Which of these can you give us?
+requestAuthorisationCtCompanyDetails.hint                  = We need one of these to identify the company
+requestAuthorisationCtCompanyDetails.crn                   = Company Registration Number
+requestAuthorisationCtCompanyDetails.postCode              = Registered office postcode
+requestAuthorisationCtCompanyDetails.abroad                = The company is registered abroad
+requestAuthorisationCtCompanyDetails.error.required        = Select which of these you can give us
+requestAuthorisationCtCompanyDetails.checkYourAnswersLabel = Company details given
+requestAuthorisationCtCompanyDetails.change.hidden         = which company details you can give us
+
+requestAuthorisationCtCRN.title                 = What is the Company Registration Number?
+requestAuthorisationCtCRN.heading               = What is the Company Registration Number?
+requestAuthorisationCtCRN.hint                  = For example, 01234567 or SC123456
+requestAuthorisationCtCRN.error.required        = Enter the Company Registration Number
+requestAuthorisationCtCRN.error.format          = Enter the Company Registration Number in the correct format
+requestAuthorisationCtCRN.checkYourAnswersLabel = Company Registration Number
+requestAuthorisationCtCRN.change.hidden         = the Company Registration Number
+
+requestAuthorisationCtPostcode.title                 = What is the registered office postcode?
+requestAuthorisationCtPostcode.heading               = What is the registered office postcode?
+requestAuthorisationCtPostcode.error.required        = Enter the registered office postcode
+requestAuthorisationCtPostcode.error.format          = Enter the registered office postcode in the correct format
+requestAuthorisationCtPostcode.checkYourAnswersLabel = Registered office postcode
+requestAuthorisationCtPostcode.change.hidden         = the registered office postcode
+
+requestAuthorisationCtRefNeeded.title                 = Do you want to add your own reference for this client?
+requestAuthorisationCtRefNeeded.heading               = Do you want to add your own reference for this client?
+requestAuthorisationCtRefNeeded.hint                  = This can help you find the request in your list of requests.
+requestAuthorisationCtRefNeeded.error.required        = Select yes if you want to add your own reference for this client
+requestAuthorisationCtRefNeeded.checkYourAnswersLabel = Add your own reference
+requestAuthorisationCtRefNeeded.change.hidden         = whether you want to add your own reference
+
+requestAuthorisationCtClientRef.title                 = What is your reference for this client?
+requestAuthorisationCtClientRef.heading               = What is your reference for this client?
+requestAuthorisationCtClientRef.error.required        = Enter your reference for this client
+requestAuthorisationCtClientRef.error.format          = Your reference must be 20 characters or fewer and only use letters, numbers, spaces and . - / ( ) '' & ,
+requestAuthorisationCtClientRef.checkYourAnswersLabel = Your reference
+requestAuthorisationCtClientRef.change.hidden         = your reference for this client
+
+requestAuthorisationCtCheckYourAnswers.title              = Check your answers before adding the request
+requestAuthorisationCtCheckYourAnswers.heading            = Check your answers before adding the request
+requestAuthorisationCtCheckYourAnswers.addRequest.heading = Add the request
+requestAuthorisationCtCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
+requestAuthorisationCtCheckYourAnswers.addRequest.button  = Add request
 
 # Request added (one success page for every service's journey)
 requestAdded.title               = Request added

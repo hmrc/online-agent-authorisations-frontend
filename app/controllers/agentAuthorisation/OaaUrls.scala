@@ -31,6 +31,7 @@ object OaaUrls {
 
   def clientDetails(service: AgentService): String = service match {
     case AgentService.SA => controllers.requestAuthorisation.sa.routes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+    case AgentService.CT => controllers.requestAuthorisation.ct.routes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
     case other           => s"$requestAuthorisation/${clientDetailsSlugs(other)}/client-details"
   }
 

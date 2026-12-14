@@ -55,3 +55,24 @@ POST        /agent-authorisation/request-authorisation/self-assessment/your-refe
 
 GET         /agent-authorisation/request-authorisation/self-assessment/check-your-answers    controllers.requestAuthorisation.sa.RequestAuthorisationSaCheckYourAnswersController.onPageLoad()
 POST        /agent-authorisation/request-authorisation/self-assessment/check-your-answers    controllers.requestAuthorisation.sa.RequestAuthorisationSaCheckYourAnswersController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/corporation-tax-reference         controllers.requestAuthorisation.ct.RequestAuthorisationCtReferenceController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/corporation-tax-reference         controllers.requestAuthorisation.ct.RequestAuthorisationCtReferenceController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/company-details                   controllers.requestAuthorisation.ct.RequestAuthorisationCtCompanyDetailsController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/company-details                   controllers.requestAuthorisation.ct.RequestAuthorisationCtCompanyDetailsController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/company-registration-number       controllers.requestAuthorisation.ct.RequestAuthorisationCtCRNController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/company-registration-number       controllers.requestAuthorisation.ct.RequestAuthorisationCtCRNController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/registered-office-postcode        controllers.requestAuthorisation.ct.RequestAuthorisationCtPostcodeController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/registered-office-postcode        controllers.requestAuthorisation.ct.RequestAuthorisationCtPostcodeController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/add-your-reference                controllers.requestAuthorisation.ct.RequestAuthorisationCtRefNeededController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/add-your-reference                controllers.requestAuthorisation.ct.RequestAuthorisationCtRefNeededController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/your-reference                    controllers.requestAuthorisation.ct.RequestAuthorisationCtClientRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/corporation-tax/your-reference                    controllers.requestAuthorisation.ct.RequestAuthorisationCtClientRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/corporation-tax/check-your-answers                controllers.requestAuthorisation.ct.RequestAuthorisationCtCheckYourAnswersController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/corporation-tax/check-your-answers                controllers.requestAuthorisation.ct.RequestAuthorisationCtCheckYourAnswersController.onSubmit()
