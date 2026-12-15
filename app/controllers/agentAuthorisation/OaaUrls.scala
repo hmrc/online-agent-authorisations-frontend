@@ -30,9 +30,10 @@ object OaaUrls {
   private def requestAuthorisation: String = controllers.requestAuthorisation.routes.RequestAuthorisationStartController.onPageLoad().url
 
   def clientDetails(service: AgentService): String = service match {
-    case AgentService.SA => controllers.requestAuthorisation.sa.routes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
-    case AgentService.CT => controllers.requestAuthorisation.ct.routes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
-    case other           => s"$requestAuthorisation/${clientDetailsSlugs(other)}/client-details"
+    case AgentService.SA   => controllers.requestAuthorisation.sa.routes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
+    case AgentService.CT   => controllers.requestAuthorisation.ct.routes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
+    case AgentService.PAYE => controllers.requestAuthorisation.paye.routes.RequestAuthorisationPayeEmpRefController.onPageLoad(models.NormalMode).url
+    case other             => s"$requestAuthorisation/${clientDetailsSlugs(other)}/client-details"
   }
 
   val clientDetailsSlugs: Map[AgentService, String] = Map(

@@ -34,7 +34,7 @@ class SaJourneySpec extends SpecBase {
     UserAnswers("id", Json.obj("request" -> Json.obj("service" -> "SA", "clientDetails" -> details)))
 
   private val saJourney = TestSaJourney()
-  private val navigator = new Navigator(saJourney, TestCtJourney())
+  private val navigator = new Navigator(saJourney, TestCtJourney(), TestPayeJourney())
 
   "SaJourney" - {
 

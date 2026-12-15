@@ -76,3 +76,18 @@ POST        /agent-authorisation/request-authorisation/corporation-tax/your-refe
 
 GET         /agent-authorisation/request-authorisation/corporation-tax/check-your-answers                controllers.requestAuthorisation.ct.RequestAuthorisationCtCheckYourAnswersController.onPageLoad()
 POST        /agent-authorisation/request-authorisation/corporation-tax/check-your-answers                controllers.requestAuthorisation.ct.RequestAuthorisationCtCheckYourAnswersController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/paye/employer-paye-reference                      controllers.requestAuthorisation.paye.RequestAuthorisationPayeEmpRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/paye/employer-paye-reference                      controllers.requestAuthorisation.paye.RequestAuthorisationPayeEmpRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/paye/accounts-office-reference                    controllers.requestAuthorisation.paye.RequestAuthorisationPayeAORefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/paye/accounts-office-reference                    controllers.requestAuthorisation.paye.RequestAuthorisationPayeAORefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/paye/add-your-reference                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeRefNeededController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/paye/add-your-reference                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeRefNeededController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/paye/your-reference                               controllers.requestAuthorisation.paye.RequestAuthorisationPayeClientRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/paye/your-reference                               controllers.requestAuthorisation.paye.RequestAuthorisationPayeClientRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/paye/check-your-answers                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeCheckYourAnswersController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/paye/check-your-answers                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeCheckYourAnswersController.onSubmit()
