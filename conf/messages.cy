@@ -182,6 +182,44 @@ requestAuthorisationCtCheckYourAnswers.addRequest.heading = Add the request
 requestAuthorisationCtCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
 requestAuthorisationCtCheckYourAnswers.addRequest.button  = Add request
 
+requestAuthorisationPaye.caption = PAYE for employers
+
+requestAuthorisationPayeEmpRef.title                 = What is the employer PAYE reference?
+requestAuthorisationPayeEmpRef.heading               = What is the employer PAYE reference?
+requestAuthorisationPayeEmpRef.hint                  = This is a 3 digit tax office number, a forward slash and a tax office reference, for example 123/AB45678
+requestAuthorisationPayeEmpRef.error.required        = Enter the employer PAYE reference
+requestAuthorisationPayeEmpRef.error.format          = Enter the employer PAYE reference in the correct format
+requestAuthorisationPayeEmpRef.checkYourAnswersLabel = Employer PAYE reference
+requestAuthorisationPayeEmpRef.change.hidden         = the employer PAYE reference
+
+requestAuthorisationPayeAORef.title                 = What is the Accounts Office reference?
+requestAuthorisationPayeAORef.heading               = What is the Accounts Office reference?
+requestAuthorisationPayeAORef.hint                  = For example, 123PA 0004 5678
+requestAuthorisationPayeAORef.error.required        = Enter the Accounts Office reference
+requestAuthorisationPayeAORef.error.format          = Enter the Accounts Office reference in the correct format
+requestAuthorisationPayeAORef.checkYourAnswersLabel = Accounts Office reference
+requestAuthorisationPayeAORef.change.hidden         = the Accounts Office reference
+
+requestAuthorisationPayeRefNeeded.title                 = Do you want to add your own reference for this client?
+requestAuthorisationPayeRefNeeded.heading               = Do you want to add your own reference for this client?
+requestAuthorisationPayeRefNeeded.hint                  = This can help you find the request in your list of requests.
+requestAuthorisationPayeRefNeeded.error.required        = Select yes if you want to add your own reference for this client
+requestAuthorisationPayeRefNeeded.checkYourAnswersLabel = Add your own reference
+requestAuthorisationPayeRefNeeded.change.hidden         = whether you want to add your own reference
+
+requestAuthorisationPayeClientRef.title                 = What is your reference for this client?
+requestAuthorisationPayeClientRef.heading               = What is your reference for this client?
+requestAuthorisationPayeClientRef.error.required        = Enter your reference for this client
+requestAuthorisationPayeClientRef.error.format          = Your reference must be 20 characters or fewer and only use letters, numbers, spaces and . - / ( ) '' & ,
+requestAuthorisationPayeClientRef.checkYourAnswersLabel = Your reference
+requestAuthorisationPayeClientRef.change.hidden         = your reference for this client
+
+requestAuthorisationPayeCheckYourAnswers.title              = Check your answers before adding the request
+requestAuthorisationPayeCheckYourAnswers.heading            = Check your answers before adding the request
+requestAuthorisationPayeCheckYourAnswers.addRequest.heading = Add the request
+requestAuthorisationPayeCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
+requestAuthorisationPayeCheckYourAnswers.addRequest.button  = Add request
+
 # Request added (one success page for every service's journey)
 requestAdded.title               = Request added
 requestAdded.panel.heading       = Request added
