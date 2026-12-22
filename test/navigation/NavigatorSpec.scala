@@ -23,7 +23,7 @@ import models._
 
 class NavigatorSpec extends SpecBase {
 
-  val navigator = new Navigator(TestSaJourney(), TestCtJourney(), TestPayeJourney())
+  val navigator = new Navigator(TestSaJourney(), TestCtJourney(), TestPayeJourney(), TestCisJourney())
 
   "Navigator" - {
 

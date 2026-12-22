@@ -130,6 +130,16 @@ requestAuthorisationServiceSelect.MGD            = Machine Games Duty
 requestAuthorisationServiceSelect.MGD.hint       = You’ll need their Machine Games Duty registration number and business postcode
 
 serviceNotActivated.heading = You need to activate {0} for agents first
+serviceNotActivated.service.SA     = Self Assessment
+serviceNotActivated.service.CT     = Corporation Tax
+serviceNotActivated.service.PAYE   = PAYE for employers
+serviceNotActivated.service.CIS    = Construction Industry Scheme
+serviceNotActivated.service.PAYERS = Employment Related Securities (ERS)
+serviceNotActivated.service.EUVAT  = VAT EU refunds
+serviceNotActivated.service.NOVA   = Notification of Vehicle Arrivals (NOVA)
+serviceNotActivated.service.MOSS   = VAT Mini One Stop Shop (Union scheme)
+serviceNotActivated.service.MOSSNU = VAT Mini One Stop Shop (non-Union scheme)
+serviceNotActivated.service.MGD    = Machine Games Duty
 
 requestAuthorisationSa.caption = Self Assessment
 
@@ -280,6 +290,44 @@ requestAuthorisationPayeCheckYourAnswers.heading            = Check your answers
 requestAuthorisationPayeCheckYourAnswers.addRequest.heading = Add the request
 requestAuthorisationPayeCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
 requestAuthorisationPayeCheckYourAnswers.addRequest.button  = Add request
+
+requestAuthorisationCis.caption = Construction Industry Scheme
+
+requestAuthorisationCisEmpRef.title                 = What is the employer PAYE reference?
+requestAuthorisationCisEmpRef.heading               = What is the employer PAYE reference?
+requestAuthorisationCisEmpRef.hint                  = This is a 3 digit tax office number, a forward slash and a tax office reference, for example 123/AB45678
+requestAuthorisationCisEmpRef.error.required        = Enter the employer PAYE reference
+requestAuthorisationCisEmpRef.error.format          = Enter the employer PAYE reference in the correct format
+requestAuthorisationCisEmpRef.checkYourAnswersLabel = Employer PAYE reference
+requestAuthorisationCisEmpRef.change.hidden         = the employer PAYE reference
+
+requestAuthorisationCisAORef.title                 = What is the Accounts Office reference?
+requestAuthorisationCisAORef.heading               = What is the Accounts Office reference?
+requestAuthorisationCisAORef.hint                  = For example, 123PA 0004 5678
+requestAuthorisationCisAORef.error.required        = Enter the Accounts Office reference
+requestAuthorisationCisAORef.error.format          = Enter the Accounts Office reference in the correct format
+requestAuthorisationCisAORef.checkYourAnswersLabel = Accounts Office reference
+requestAuthorisationCisAORef.change.hidden         = the Accounts Office reference
+
+requestAuthorisationCisRefNeeded.title                 = Do you want to add your own reference for this client?
+requestAuthorisationCisRefNeeded.heading               = Do you want to add your own reference for this client?
+requestAuthorisationCisRefNeeded.hint                  = This can help you find the request in your list of requests.
+requestAuthorisationCisRefNeeded.error.required        = Select yes if you want to add your own reference for this client
+requestAuthorisationCisRefNeeded.checkYourAnswersLabel = Add your own reference
+requestAuthorisationCisRefNeeded.change.hidden         = whether you want to add your own reference
+
+requestAuthorisationCisClientRef.title                 = What is your reference for this client?
+requestAuthorisationCisClientRef.heading               = What is your reference for this client?
+requestAuthorisationCisClientRef.error.required        = Enter your reference for this client
+requestAuthorisationCisClientRef.error.format          = Your reference must be 20 characters or fewer and only use letters, numbers, spaces and . - / ( ) '' & ,
+requestAuthorisationCisClientRef.checkYourAnswersLabel = Your reference
+requestAuthorisationCisClientRef.change.hidden         = your reference for this client
+
+requestAuthorisationCisCheckYourAnswers.title              = Check your answers before adding the request
+requestAuthorisationCisCheckYourAnswers.heading            = Check your answers before adding the request
+requestAuthorisationCisCheckYourAnswers.addRequest.heading = Add the request
+requestAuthorisationCisCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
+requestAuthorisationCisCheckYourAnswers.addRequest.button  = Add request
 
 # Request added (one success page for every service's journey)
 requestAdded.title               = Request added

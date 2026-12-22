@@ -34,7 +34,7 @@ class PayeJourneySpec extends SpecBase {
     UserAnswers("id", Json.obj("request" -> Json.obj("service" -> "PAYE", "clientDetails" -> details)))
 
   private val payeJourney = TestPayeJourney()
-  private val navigator   = new Navigator(TestSaJourney(), TestCtJourney(), payeJourney)
+  private val navigator   = new Navigator(TestSaJourney(), TestCtJourney(), payeJourney, TestCisJourney())
 
   "PayeJourney" - {
 

@@ -16,6 +16,7 @@
 
 package controllers.agentAuthorisation
 
+import controllers.requestAuthorisation.cis.routes as cisRoutes
 import controllers.requestAuthorisation.ct.routes as ctRoutes
 import controllers.requestAuthorisation.paye.routes as payeRoutes
 import controllers.requestAuthorisation.sa.routes as saRoutes
@@ -146,6 +147,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
               if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
               else if (code == "CT") ctRoutes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
               else if (code == "PAYE") payeRoutes.RequestAuthorisationPayeEmpRefController.onPageLoad(models.NormalMode).url
+              else if (code == "CIS") cisRoutes.RequestAuthorisationCisEmpRefController.onPageLoad(models.NormalMode).url
               else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
             )
             savedAnswers(sessionRepository).data mustEqual Json.obj("other" -> Json.obj("keep" -> true), "request" -> Json.obj("service" -> code))
@@ -383,6 +385,7 @@ class RequestAuthorisationServiceSelectControllerSpec extends SpecBase with Mock
               if (code == "SA") saRoutes.RequestAuthorisationSaUTRController.onPageLoad(models.NormalMode).url
               else if (code == "CT") ctRoutes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
               else if (code == "PAYE") payeRoutes.RequestAuthorisationPayeEmpRefController.onPageLoad(models.NormalMode).url
+              else if (code == "CIS") cisRoutes.RequestAuthorisationCisEmpRefController.onPageLoad(models.NormalMode).url
               else s"${requestRoutes.RequestAuthorisationStartController.onPageLoad().url}/$slug/client-details"
             )
 
