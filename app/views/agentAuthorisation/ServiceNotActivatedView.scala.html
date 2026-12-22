@@ -23,7 +23,7 @@
 
 @(service: AgentService)(implicit request: Request[_], messages: Messages)
 
-@heading = @{ messages("serviceNotActivated.heading", messages(s"requestAuthorisationServiceSelect.${service.code}")) }
+@heading = @{ messages("serviceNotActivated.heading", messages(s"serviceNotActivated.service.${service.code}")) }
 
 @layout(
     pageTitle         = titleNoForm(heading),

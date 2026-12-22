@@ -36,7 +36,7 @@ class CtJourneySpec extends SpecBase {
     UserAnswers("id", Json.obj("request" -> Json.obj("service" -> "CT", "clientDetails" -> details)))
 
   private val ctJourney = TestCtJourney()
-  private val navigator = new Navigator(TestSaJourney(), ctJourney, TestPayeJourney())
+  private val navigator = new Navigator(TestSaJourney(), ctJourney, TestPayeJourney(), TestCisJourney())
 
   private def journeyFrom(details: JsObject): Seq[String] =
     Iterator.iterate(Option[Page](RequestAuthorisationCtReferencePage)) { page =>

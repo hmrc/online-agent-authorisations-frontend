@@ -91,3 +91,18 @@ POST        /agent-authorisation/request-authorisation/paye/your-reference      
 
 GET         /agent-authorisation/request-authorisation/paye/check-your-answers                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeCheckYourAnswersController.onPageLoad()
 POST        /agent-authorisation/request-authorisation/paye/check-your-answers                           controllers.requestAuthorisation.paye.RequestAuthorisationPayeCheckYourAnswersController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/construction-industry-scheme/employer-paye-reference controllers.requestAuthorisation.cis.RequestAuthorisationCisEmpRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/construction-industry-scheme/employer-paye-reference controllers.requestAuthorisation.cis.RequestAuthorisationCisEmpRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/construction-industry-scheme/accounts-office-reference controllers.requestAuthorisation.cis.RequestAuthorisationCisAORefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/construction-industry-scheme/accounts-office-reference controllers.requestAuthorisation.cis.RequestAuthorisationCisAORefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/construction-industry-scheme/add-your-reference    controllers.requestAuthorisation.cis.RequestAuthorisationCisRefNeededController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/construction-industry-scheme/add-your-reference    controllers.requestAuthorisation.cis.RequestAuthorisationCisRefNeededController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/construction-industry-scheme/your-reference        controllers.requestAuthorisation.cis.RequestAuthorisationCisClientRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/construction-industry-scheme/your-reference        controllers.requestAuthorisation.cis.RequestAuthorisationCisClientRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/construction-industry-scheme/check-your-answers    controllers.requestAuthorisation.cis.RequestAuthorisationCisCheckYourAnswersController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/construction-industry-scheme/check-your-answers    controllers.requestAuthorisation.cis.RequestAuthorisationCisCheckYourAnswersController.onSubmit()
