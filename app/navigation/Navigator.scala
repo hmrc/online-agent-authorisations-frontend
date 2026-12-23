@@ -23,17 +23,19 @@ import pages.*
 import models.*
 import navigation.requestAuthorisation.cis.CisJourney
 import navigation.requestAuthorisation.ct.CtJourney
+import navigation.requestAuthorisation.ers.ErsJourney
 import navigation.requestAuthorisation.paye.PayeJourney
 import navigation.requestAuthorisation.sa.SaJourney
 
 @Singleton
-class Navigator @Inject()(saJourney: SaJourney, ctJourney: CtJourney, payeJourney: PayeJourney, cisJourney: CisJourney) {
+class Navigator @Inject()(saJourney: SaJourney, ctJourney: CtJourney, payeJourney: PayeJourney, cisJourney: CisJourney, ersJourney: ErsJourney) {
 
   private val normalRoutes: Page => UserAnswers => Call = {
     case page if saJourney.pages.contains(page) => answers => saJourney.nextPage(page, NormalMode, answers)
     case page if ctJourney.pages.contains(page) => answers => ctJourney.nextPage(page, NormalMode, answers)
     case page if payeJourney.pages.contains(page) => answers => payeJourney.nextPage(page, NormalMode, answers)
     case page if cisJourney.pages.contains(page) => answers => cisJourney.nextPage(page, NormalMode, answers)
+    case page if ersJourney.pages.contains(page) => answers => ersJourney.nextPage(page, NormalMode, answers)
     case _ => _ => routes.IndexController.onPageLoad()
   }
 
@@ -42,6 +44,7 @@ class Navigator @Inject()(saJourney: SaJourney, ctJourney: CtJourney, payeJourne
     case page if ctJourney.pages.contains(page) => answers => ctJourney.nextPage(page, CheckMode, answers)
     case page if payeJourney.pages.contains(page) => answers => payeJourney.nextPage(page, CheckMode, answers)
     case page if cisJourney.pages.contains(page) => answers => cisJourney.nextPage(page, CheckMode, answers)
+    case page if ersJourney.pages.contains(page) => answers => ersJourney.nextPage(page, CheckMode, answers)
     case _ => _ => routes.CheckYourAnswersController.onPageLoad()
   }
 

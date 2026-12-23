@@ -34,6 +34,7 @@ object OaaUrls {
     case AgentService.CT   => controllers.requestAuthorisation.ct.routes.RequestAuthorisationCtReferenceController.onPageLoad(models.NormalMode).url
     case AgentService.PAYE => controllers.requestAuthorisation.paye.routes.RequestAuthorisationPayeEmpRefController.onPageLoad(models.NormalMode).url
     case AgentService.CIS  => controllers.requestAuthorisation.cis.routes.RequestAuthorisationCisEmpRefController.onPageLoad(models.NormalMode).url
+    case AgentService.ERS  => controllers.requestAuthorisation.ers.routes.RequestAuthorisationErsEmpRefController.onPageLoad(models.NormalMode).url
     case other             => s"$requestAuthorisation/${clientDetailsSlugs(other)}/client-details"
   }
 
