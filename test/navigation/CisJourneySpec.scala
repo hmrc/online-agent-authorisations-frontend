@@ -34,7 +34,7 @@ class CisJourneySpec extends SpecBase {
     UserAnswers("id", Json.obj("request" -> Json.obj("service" -> "CIS", "clientDetails" -> details)))
 
   private val cisJourney = TestCisJourney()
-  private val navigator   = new Navigator(TestSaJourney(), TestCtJourney(), TestPayeJourney(), cisJourney)
+  private val navigator   = new Navigator(TestSaJourney(), TestCtJourney(), TestPayeJourney(), cisJourney, TestErsJourney())
 
   "CisJourney" - {
 

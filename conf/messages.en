@@ -134,7 +134,7 @@ serviceNotActivated.service.SA     = Self Assessment
 serviceNotActivated.service.CT     = Corporation Tax
 serviceNotActivated.service.PAYE   = PAYE for employers
 serviceNotActivated.service.CIS    = Construction Industry Scheme
-serviceNotActivated.service.PAYERS = Employment Related Securities (ERS)
+serviceNotActivated.service.PAYERS = Employment Related Securities
 serviceNotActivated.service.EUVAT  = VAT EU refunds
 serviceNotActivated.service.NOVA   = Notification of Vehicle Arrivals (NOVA)
 serviceNotActivated.service.MOSS   = VAT Mini One Stop Shop (Union scheme)
@@ -328,6 +328,30 @@ requestAuthorisationCisCheckYourAnswers.heading            = Check your answers 
 requestAuthorisationCisCheckYourAnswers.addRequest.heading = Add the request
 requestAuthorisationCisCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
 requestAuthorisationCisCheckYourAnswers.addRequest.button  = Add request
+
+requestAuthorisationErs.caption = Employment Related Securities
+
+requestAuthorisationErsEmpRef.title                 = What is the employer PAYE reference?
+requestAuthorisationErsEmpRef.heading               = What is the employer PAYE reference?
+requestAuthorisationErsEmpRef.hint                  = This is a 3 digit tax office number, a forward slash and a tax office reference, for example 123/AB45678
+requestAuthorisationErsEmpRef.error.required        = Enter the employer PAYE reference
+requestAuthorisationErsEmpRef.error.format          = Enter the employer PAYE reference in the correct format
+requestAuthorisationErsEmpRef.checkYourAnswersLabel = Employer PAYE reference
+requestAuthorisationErsEmpRef.change.hidden         = the employer PAYE reference
+
+requestAuthorisationErsAORef.title                 = What is the Accounts Office reference?
+requestAuthorisationErsAORef.heading               = What is the Accounts Office reference?
+requestAuthorisationErsAORef.hint                  = For example, 123PA 0004 5678
+requestAuthorisationErsAORef.error.required        = Enter the Accounts Office reference
+requestAuthorisationErsAORef.error.format          = Enter the Accounts Office reference in the correct format
+requestAuthorisationErsAORef.checkYourAnswersLabel = Accounts Office reference
+requestAuthorisationErsAORef.change.hidden         = the Accounts Office reference
+
+requestAuthorisationErsCheckYourAnswers.title              = Check your answers before adding the request
+requestAuthorisationErsCheckYourAnswers.heading            = Check your answers before adding the request
+requestAuthorisationErsCheckYourAnswers.addRequest.heading = Add the request
+requestAuthorisationErsCheckYourAnswers.addRequest.p1      = The request will be added to your unsubmitted requests. You can then submit it to HMRC with your other requests.
+requestAuthorisationErsCheckYourAnswers.addRequest.button  = Add request
 
 # Request added (one success page for every service's journey)
 requestAdded.title               = Request added

@@ -106,3 +106,12 @@ POST        /agent-authorisation/request-authorisation/construction-industry-sch
 
 GET         /agent-authorisation/request-authorisation/construction-industry-scheme/check-your-answers    controllers.requestAuthorisation.cis.RequestAuthorisationCisCheckYourAnswersController.onPageLoad()
 POST        /agent-authorisation/request-authorisation/construction-industry-scheme/check-your-answers    controllers.requestAuthorisation.cis.RequestAuthorisationCisCheckYourAnswersController.onSubmit()
+
+GET         /agent-authorisation/request-authorisation/employment-related-securities/employer-paye-reference controllers.requestAuthorisation.ers.RequestAuthorisationErsEmpRefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/employment-related-securities/employer-paye-reference controllers.requestAuthorisation.ers.RequestAuthorisationErsEmpRefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/employment-related-securities/accounts-office-reference controllers.requestAuthorisation.ers.RequestAuthorisationErsAORefController.onPageLoad(mode: Mode ?= NormalMode)
+POST        /agent-authorisation/request-authorisation/employment-related-securities/accounts-office-reference controllers.requestAuthorisation.ers.RequestAuthorisationErsAORefController.onSubmit(mode: Mode ?= NormalMode)
+
+GET         /agent-authorisation/request-authorisation/employment-related-securities/check-your-answers    controllers.requestAuthorisation.ers.RequestAuthorisationErsCheckYourAnswersController.onPageLoad()
+POST        /agent-authorisation/request-authorisation/employment-related-securities/check-your-answers    controllers.requestAuthorisation.ers.RequestAuthorisationErsCheckYourAnswersController.onSubmit()
